@@ -1,0 +1,11 @@
+
+Power BI Data Model – Short Summary
+
+Schema Type:
+This data model follows a Star Schema design. Sales_Fact is used as the central fact table, connected to multiple dimension tables such as Date_Dim, Product_Dim, Customer_Dim, and Region_Dim using one-to-many relationships. Returns_Fact is modeled as a second fact table to represent a separate business process, which helps maintain simplicity and performance.
+
+Relationship Rationale and Filter Flow:
+All dimension tables have a one-to-many relationship with the fact tables. Single-direction cross filtering is used from dimensions to fact tables to avoid ambiguity and improve performance. Bidirectional filters are avoided unless absolutely required. Inactive relationships are used where multiple date fields exist, such as Order Date and Return Date, and are activated using DAX when needed.
+
+Issues Encountered and Resolution:
+Filter ambiguity was a potential issue due to multiple fact tables sharing the same dimensions. This was resolved by avoiding direct fact-to-fact relationships, using single-direction filters, and handling special cases with DAX measures instead of bidirectional relationships.
